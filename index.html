@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeMaster Academy - Learn programming step by step.">
+    <title>Konkla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="shortcut icon" href="https://i.pinimg.com/1200x/ca/78/cc/ca78ccb380e6bcfcae59a5fdf04bc3b3.jpg" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- PAGE LOADING -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    
+        <h2>KON KLA ACADEMY</h2>
+    
+        <p>Preparing your learning experience...</p>
+    </div>
+    <div class="app">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <img style="width: 100px;height: 100px;border-radius: 100%;margin-left: 30px;margin-bottom: 30px;"
+                src="https://i.pinimg.com/1200x/ca/78/cc/ca78ccb380e6bcfcae59a5fdf04bc3b3.jpg" alt="">
+            <a style="margin-left: 30px;" href="#" class="brand" onclick="showPage('dashboard');return false;">
+                <span>LETSTART<span class="brand-small">CAMBODIACODING</span></span>
+            </a>
+            <div class="side-label" data-i18n="learning">LEARNING</div>
+            <nav class="side-nav">
+                <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+                    <span>ផ្ទាំងគ្រប់គ្រង</span>
+                </button>           
+                <button class="nav-item" data-page="courses" onclick="showPage('courses')">
+                    <span>វគ្គសិក្សាទាំងអស់</span>
+                </button>         
+                <button class="nav-item" data-page="lessons" onclick="showPage('lessons')">
+                    <span>មេរៀនរបស់ខ្ញុំ</span>
+                </button>
+            
+                <button class="nav-item" data-page="practice" onclick="showPage('practice')">
+                    <span>ការអនុវត្តកូដ</span>
+                </button>
+            
+                <button class="nav-item" data-page="quiz" onclick="showPage('quiz')">
+                    <span>ការប្រឡង និងតេស្ត</span>
+                </button>
+            
+                <button class="nav-item" data-page="progress" onclick="showPage('progress')">
+                    <span>វឌ្ឍនភាពការសិក្សា</span>
+                </button>
+            
+            </nav>
+            <div class="side-label">PROGRAMMING</div>
+
+            <div class="sidebar-search">
+                <input type="search" id="sidebarSearch" placeholder="Search all lessons...">
+            </div>
+            
+            <div id="courseSidebar"></div>
+
+            <div class="side-label">ASSESSMENT</div>
+
+            <nav class="side-nav">
+                <button class="nav-item" data-page="quiz" onclick="showPage('quiz')">
+                    <span data-i18n="quiz">Quiz & Tests</span>
+                </button>
+                <button class="nav-item" data-page="progress" onclick="showPage('progress')">
+                    <span data-i18n="progress">My Progress</span>
+                </button>
+            </nav>
+            <div style="display: flex;" class="sidebar-bottom">
+                <img style="width: 50px;height: 50px;object-fit:cover;border-radius: 100%;" src="./DSC02504 copy copy.jpg" alt="">
+                <h5 style="padding: 10px;">PICH SOTHEARITH</h5>
+            </div>
+        </aside>
+        <!-- MAIN -->
+        <main class="main">
+
+            <!-- HEADER -->
+            <header class="topbar">
+                <div class="header-left">
+                    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="breadcrumb">
+                        <span>Practice</span>
+                        <span>/</span>
+                        <strong id="breadcrumbTitle">Learning</strong>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <select id="languageSelect" class="language-select" aria-label="Select language">
+                        <option value="en">English</option>
+                        <option value="km">ភាសាខ្មែរ</option>
+                    </select>
+                        <img style="width: 50px;height: 50px;border-radius: 100%;object-fit: cover;" src="./DSC02504 copy copy.jpg" alt="">
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="content">
+
+                <!-- DASHBOARD -->
+                <section class="page active" id="dashboard">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 data-i18n="overview">Learning Overview</h2>
+                            <p data-i18n="overviewDesc">Your learning activity at a glance.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span data-i18n="enrolled">Enrolled Courses</span>
+                            <h2 id="statCourses">0</h2>
+                            <small data-i18n="availableCourses">Available courses</small>
+                        </div>
+                        <div class="stat-card">
+                            <span data-i18n="completed">Completed Lessons</span>
+                            <h2 id="statLessons">0</h2>
+                            <small data-i18n="lessonsFinished">Lessons finished</small>
+                        </div>
+                        <div class="stat-card">
+                            <span data-i18n="quizScore">Quiz Score</span>
+                            <h2 id="statScore">0%</h2>
+                            <small data-i18n="averageScore">Average performance</small>
+                        </div>
+                        <div class="stat-card">
+                            <span data-i18n="learningTime">Learning Progress</span>
+                            <h2 id="statProgress">0%</h2>
+                            <small data-i18n="overallProgress">Overall completion</small>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3 data-i18n="continueLearning">Continue Learning</h3>
+                                    <p data-i18n="continueDesc">Pick up where you left off.</p>
+                                </div>
+                                <button class="text-btn" onclick="showPage('lessons')" data-i18n="viewAll">View
+                                    All</button>
+                            </div>
+                            <div id="continueList"></div>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <div>
+                            <h2 data-i18n="popularCourses">Explore Programming</h2>
+                            <p data-i18n="popularDesc">Choose your next learning path.</p>
+                        </div>
+                        <button class="text-btn" onclick="showPage('courses')" data-i18n="seeAll">See All</button>
+                    </div>
+
+                    <div class="course-grid" id="dashboardCourses"></div>
+                </section>
+
+                <!-- ALL COURSES -->
+                <section class="page" id="courses">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">LEARNING LIBRARY</div>
+                            <h1 data-i18n="allCourses">All Courses</h1>
+                            <p data-i18n="allCoursesDesc">Choose a subject and start learning at your own pace.</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-row">
+                        <input type="search" id="courseSearch" placeholder="Search courses..."
+                            data-i18n-placeholder="searchCourses">
+                        <select id="levelFilter">
+                            <option value="all">All Levels</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <div class="course-grid" id="allCoursesGrid"></div>
+                </section>
+
+                <!-- LESSONS -->
+                <section class="page" id="lessons">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">YOUR CLASSROOM</div>
+                            <h1 data-i18n="myLessons">My Lessons</h1>
+                            <p data-i18n="lessonsDesc">Learn each topic step by step.</p>
+                        </div>
+                    </div>
+
+                    <div class="lesson-layout">
+                        <div class="lesson-list-panel panel">
+                            <h3 data-i18n="courseContent">Course Content</h3>
+                            <select id="lessonCourseSelect" class="full-select"></select>
+                            <div id="lessonList"></div>
+                        </div>
+
+                        <div class="lesson-detail panel">
+                            <div class="lesson-top">
+                                <span class="lesson-tag" id="lessonCategory">HTML</span>
+                                <span class="lesson-number" id="lessonNumber">LESSON 01</span>
+                            </div>
+                            <h2 id="lessonTitle">Introduction to HTML</h2>
+                            <div class="lesson-meta" id="lessonMeta">Beginner · 10 minutes</div>
+
+                            <div class="lesson-body" id="lessonBody"></div>
+
+                            <div class="lesson-actions">
+                                <button class="secondary-btn" onclick="previousLesson()"
+                                    data-i18n="previous">Previous</button>
+                                <button class="primary-btn" id="completeBtn" onclick="completeLesson()"
+                                    data-i18n="markComplete">Mark as Complete</button>
+                                <button class="secondary-btn" onclick="nextLesson()" data-i18n="next">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PRACTICE -->
+                <section class="page" id="practice">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">HANDS-ON LEARNING</div>
+                            <h1 data-i18n="practiceTitle">Code Practice</h1>
+                            <p data-i18n="practiceDesc">Write code and experiment with your ideas.</p>
+                        </div>
+                    </div>
+
+                    <div class="practice-toolbar">
+                        <select id="practiceLanguage">
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="php">PHP</option>
+                            <option value="python">Python</option>
+                            <option value="data">Data Science</option>
+                        </select>
+                        <div class="practice-actions">
+                            <button class="secondary-btn" onclick="resetCode()" data-i18n="resetCode">Reset
+                                Code</button>
+                            <button class="primary-btn" onclick="runCode()" data-i18n="runCode">Run Code</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-layout">
+                        <div class="editor-panel">
+                            <div class="editor-header">
+                                <span>CODE EDITOR</span>
+                                <span id="editorLanguage">HTML</span>
+                            </div>
+                            <textarea id="codeEditor" spellcheck="false" aria-label="Code editor"></textarea>
+                        </div>
+
+                        <div class="output-panel">
+                            <div class="editor-header">
+                                <span data-i18n="output">OUTPUT / PREVIEW</span>
+                                <span class="live-status">READY</span>
+                            </div>
+                            <iframe id="codeOutput" title="Code preview" sandbox="allow-scripts"></iframe>
+                        </div>
+                    </div>
+                    <p class="editor-note" id="editorNote">HTML, CSS and JavaScript can run in this browser preview. PHP
+                        and Python require a server or language runtime.</p>
+                </section>
+
+                <!-- QUIZ -->
+                <section class="page" id="quiz">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">TEST YOUR KNOWLEDGE</div>
+                            <h1 data-i18n="quizTitle">Quiz & Tests</h1>
+                            <p data-i18n="quizDesc">Challenge yourself and measure your understanding.</p>
+                        </div>
+                    </div>
+
+                    <div class="quiz-layout">
+                        <div class="quiz-sidebar panel">
+                            <h3 data-i18n="quizCategories">Quiz Categories</h3>
+                            <div id="quizCategories"></div>
+                        </div>
+
+                        <div class="quiz-main panel">
+                            <div class="quiz-start" id="quizStart">
+                                <div class="eyebrow">KNOWLEDGE CHECK</div>
+                                <h2 data-i18n="readyQuiz">Ready to test your skills?</h2>
+                                <p data-i18n="readyDesc">Choose a programming subject and complete the quiz.</p>
+                                <button class="primary-btn" onclick="startQuiz()" data-i18n="startQuiz">Start
+                                    Quiz</button>
+                            </div>
+
+                            <div class="quiz-question hidden" id="quizQuestion">
+                                <div class="quiz-progress-row">
+                                    <span id="questionCounter">Question 1 of 5</span>
+                                    <span id="questionProgress">20%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="quizProgressFill"></div>
+                                </div>
+                                <h2 id="questionText"></h2>
+                                <div id="answerOptions"></div>
+                                <div class="quiz-footer">
+                                    <button class="secondary-btn" onclick="quitQuiz()" data-i18n="quitQuiz">Exit
+                                        Quiz</button>
+                                    <button class="primary-btn" onclick="submitAnswer()" id="submitAnswerBtn"
+                                        data-i18n="checkAnswer">Check Answer</button>
+                                </div>
+                                <div id="answerFeedback"></div>
+                            </div>
+
+                            <div class="quiz-result hidden" id="quizResult">
+                                <div class="eyebrow">QUIZ COMPLETED</div>
+                                <h2 data-i18n="resultTitle">Your Results</h2>
+                                <div class="result-score" id="resultScore">0/5</div>
+                                <p id="resultMessage"></p>
+                                <button class="primary-btn" onclick="startQuiz()" data-i18n="tryAgain">Try
+                                    Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROGRESS -->
+                <section class="page" id="progress">
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">YOUR DEVELOPMENT</div>
+                            <h1 data-i18n="progressTitle">My Progress</h1>
+                            <p data-i18n="progressDesc">Track your learning journey.</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card"><span>Completed Lessons</span>
+                            <h2 id="progressLessons">0</h2>
+                        </div>
+                        <div class="stat-card"><span>Quiz Attempts</span>
+                            <h2 id="progressAttempts">0</h2>
+                        </div>
+                        <div class="stat-card"><span>Average Score</span>
+                            <h2 id="progressAverage">0%</h2>
+                        </div>
+                        <div class="stat-card"><span>Overall Progress</span>
+                            <h2 id="progressOverall">0%</h2>
+                        </div>
+                    </div>
+
+                    <div class="panel progress-panel">
+                        <h3 data-i18n="courseProgress">Course Progress</h3>
+                        <div id="courseProgressList"></div>
+                    </div>
+                </section>
+
+                <footer class="footer">
+                    <span>CODEMASTER ACADEMY</span>
+                    <span data-i18n="footerText">Learn today. Build tomorrow.</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
